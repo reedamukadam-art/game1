@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>RIDA: Mind of a Profiler</title>
+<style>
+body{
+    background: linear-gradient(to right,#0f2027,#203a43,#2c5364);
+    font-family: Arial;
+    color:white;
+    text-align:center;
+}
+.box{
+    width:500px;
+    margin:80px auto;
+    padding:20px;
+    background:#111;
+    border-radius:15px;
+    box-shadow:0 0 20px cyan;
+}
+button{
+    padding:10px 15px;
+    margin:8px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:#00bcd4;
+    color:black;
+    font-weight:bold;
+}
+button:hover{
+    background:#0097a7;
+}
+.hidden{
+    display:none;
+}
+.progress{
+    margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>🧠 RIDA: Mind of a Profiler</h2>
+<p id="story">You are Rida, a future criminal psychologist.  
+A mysterious case has arrived at your desk...</p>
+
+<div id="level1">
+<h3>🔎 Level 1: Profiling</h3>
+<p>Clues: Calm under pressure. Intelligent. No emotional reaction.</p>
+<button onclick="level1('A')">A) Emotional Teen</button>
+<button onclick="level1('B')">B) Logical Planner</button>
+<button onclick="level1('C')">C) Impulsive Stranger</button>
+</div>
+
+<div id="level2" class="hidden">
+<h3>🎶 Level 2: Rhythm Focus</h3>
+<p>Click the button exactly when it says "NOW!"</p>
+<p id="rhythmText">Wait...</p>
+<button onclick="clickNow()">CLICK</button>
+</div>
+
+<div id="level3" class="hidden">
+<h3>🧮 Level 3: Logical Mind</h3>
+<p>If x³ − 2x − 5 = 0, which interval contains the root?</p>
+<button onclick="level3(false)">A) (0,1)</button>
+<button onclick="level3(true)">B) (2,3)</button>
+<button onclick="level3(false)">C) (5,6)</button>
+</div>
+
+<div id="final" class="hidden">
+<h2>🏆 FINAL RESULT</h2>
+<p id="finalText"></p>
+</div>
+
+<p class="progress" id="progress">Progress: 0%</p>
+
+</div>
+
+<script>
+let score = 0;
+let canClick = false;
+
+function level1(choice){
+    if(choice === 'B'){
+        score++;
+        document.getElementById("story").innerHTML =
+        "Excellent profiling, Rida. You read the psychology perfectly.";
+    } else {
+        document.getElementById("story").innerHTML =
+        "Interesting choice... but think more like a profiler.";
+    }
+    document.getElementById("level1").classList.add("hidden");
+    document.getElementById("level2").classList.remove("hidden");
+    document.getElementById("progress").innerHTML="Progress: 33%";
+
+    setTimeout(()=>{
+        document.getElementById("rhythmText").innerHTML="NOW!";
+        canClick=true;
+    },3000);
+}
+
+function clickNow(){
+    if(canClick){
+        score++;
+        document.getElementById("story").innerHTML=
+        "Perfect timing! Rhythm Hive skills unlocked.";
+    } else {
+        document.getElementById("story").innerHTML=
+        "Too early! Stay focused.";
+    }
+    document.getElementById("level2").classList.add("hidden");
+    document.getElementById("level3").classList.remove("hidden");
+    document.getElementById("progress").innerHTML="Progress: 66%";
+}
+
+function level3(correct){
+    if(correct){
+        score++;
+    }
+    document.getElementById("level3").classList.add("hidden");
+    document.getElementById("final").classList.remove("hidden");
+    document.getElementById("progress").innerHTML="Progress: 100%";
+
+    if(score==3){
+        document.getElementById("finalText").innerHTML=
+        "👑 UR PROFILER STATUS UNLOCKED! Mingyu would be impressed.";
+    }
+    else if(score==2){
+        document.getElementById("finalText").innerHTML=
+        "⭐ Skilled Analyst! Almost legendary.";
+    }
+    else{
+        document.getElementById("finalText").innerHTML=
+        "🔍 Beginner Detective. Train harder, future profiler.";
+    }
+}
+</script>
+
+</body>
+</html>
